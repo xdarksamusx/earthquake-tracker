@@ -66,6 +66,8 @@ authRouter.post("/login", async(req, res) => {
 
     if(!ok) {
         res.status(401).json({error: "Invlaid email or ppasswprd"});
+        return;
+
     }
 
     const token = jwt.sign({sub:user.id}, process.env.JWT_SECRET!, {expiresIn: "7d"});

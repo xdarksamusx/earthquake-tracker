@@ -1,12 +1,14 @@
 import express from "express";
 import { pool } from "./db";
 import { authRouter } from "./auth";
+import { watchlistRouter } from "./watchlist";  
 
 const app = express();
 
 
 app.use(express.json());
 app.use("/auth", authRouter);
+app.use("/watchlist", watchlistRouter);  
 
 
 app.get("/health", (req, res) => {
@@ -38,3 +40,9 @@ app.listen(port,() => {
 
     console.log(`API listening on http://localhost:${port}`);
 })
+
+
+app.get("/regions", async (_req, res) => {
+    const { rows } = await pool.query(`SELECT id, name FROM regions ORDER BY name`);
+    res.json(rows);
+  });
