@@ -69,4 +69,9 @@ The API runs at `http://localhost:3000`. Run the tests with `npm test`.
 
 ## Status
 
-The backend is complete and tested. Still to come: deployment and a React frontend with a Leaflet map and Chart.js charts.
+The backend is complete, tested, and deployed on Railway:
+https://earthquake-tracker-production.up.railway.app
+
+Try: `/health` and `/earthquakes?minMag=5&limit=5`
+
+Still to come: a React frontend with a Leaflet map and Chart.js charts.
