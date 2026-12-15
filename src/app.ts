@@ -13,10 +13,12 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.get("/regions", async (_req, res) => {
-  const { rows } = await pool.query(`SELECT id, name FROM regions ORDER BY name`);
-  res.json(rows);
-});
+app.get("/", (_req, res) => {
+    res.json({
+      name: "Earthquake Tracker API",
+      endpoints: ["/health", "/earthquakes", "/regions"],
+    });
+  });
 
 app.get("/earthquakes", async (req, res) => {
   const minMag = Number(req.query.minMag) || 0;
